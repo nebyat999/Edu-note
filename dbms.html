@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DBMS Notes</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f7fa;
+      margin: 0;
+      padding: 0;
+    }
+    nav {
+      background: #1a73e8;
+      padding: 15px 20px;
+      color: white;
+      position: sticky;
+      top: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    nav h1 {
+      margin: 0;
+      font-size: 24px;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 15px;
+    }
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    h2 {
+      color: #1a73e8;
+      margin-bottom: 10px;
+    }
+
+    .toc {
+      background: #e3f2fd;
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+    .toc ul {
+      list-style: none;
+      padding-left: 0;
+    }
+    .toc ul li a {
+      text-decoration: none;
+      color: #1a73e8;
+    }
+    .toc ul li a:hover {
+      text-decoration: underline;
+    }
+
+    .chapter {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      margin-bottom: 15px;
+      padding: 15px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .chapter:hover { transform: scale(1.02); }
+
+    .content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s ease;
+      margin-top: 10px;
+      line-height: 1.6;
+    }
+    .content.open { max-height: 1000px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+    table, th, td {
+      border: 1px solid #ccc;
+    }
+    th, td {
+      padding: 8px;
+      text-align: left;
+    }
+    th {
+      background: #1a73e8;
+      color: white;
+    }
+ 
+
+    body.dark { background: #121212; color: #e0e0e0; }
+    body.dark nav { background: #222; }
+    body.dark .toc { background: #1a1a1a; }
+    body.dark .chapter { background: #1f1f1f; box-shadow: 0 2px 6px rgba(255,255,255,0.05); }
+    body.dark table, body.dark th, body.dark td { border: 1px solid #555; }
+    body.dark th { background: #90caf9; color: #000; }
+
+    #darkToggle {
+      padding: 8px 14px;
+      background: white;
+      color: #1a73e8;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+     <h1 style="text-align:center;font-size: 20px;"><a href="index.html" style="color: #1a73e8;">HOME</a></h1>
+  <nav>
+    <h1>DBMS Notes</h1>
+    <button id="darkToggle">Dark Mode</button>
+  </nav>
+
+  <div class="container">
+    <div class="toc">
+      <h2>Table of Contents</h2>
+      <ul>
+        <li><a href="#chapter1">Chapter 1: Introduction</a></li>
+        <li><a href="#chapter2">Chapter 2: ER Model</a></li>
+        <li><a href="#chapter3">Chapter 3: Relational Model</a></li>
+        <li><a href="#chapter4">Chapter 4: Normalization</a></li>
+        <li><a href="#chapter5">Chapter 5: SQL</a></li>
+      </ul>
+    </div>
+
+    <div class="chapter" id="chapter1">
+      <h2>Chapter 1: Introduction</h2>
+      <div class="content">
+        <p>Database is a structured collection of data. DBMS is software that allows storing, managing, and retrieving data efficiently.</p>
+        <table>
+          <tr>
+            <th>Term</th>
+            <th>Definition</th>
+          </tr>
+          <tr>
+            <td>Database</td>
+            <td>Structured collection of related data</td>
+          </tr>
+          <tr>
+            <td>DBMS</td>
+            <td>Software system for managing databases</td>
+          </tr>
+          <tr>
+            <td>Data Model</td>
+            <td>Structure for organizing and defining relationships among data</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+    <div class="chapter" id="chapter2">
+        <h2>Chapter 2: ER Model</h2>
+        <div class="content">
+          <p>The Entity-Relationship (ER) model is used to visually describe data and relationships.</p>
+          <table>
+            <tr>
+              <th>Concept</th>
+              <th>Description</th>
+            </tr>
+            <tr>
+              <td>Entity</td>
+              <td>Object or thing in the real world</td>
+            </tr>
+            <tr>
+              <td>Attribute</td>
+              <td>Property of an entity</td>
+            </tr>
+            <tr>
+              <td>Relationship</td>
+              <td>Association among entities</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+  
+      <div class="chapter" id="chapter3">
+        <h2>Chapter 3: Relational Model</h2>
+        <div class="content">
+          <p>The relational model represents data in tables (relations) with rows (tuples) and columns (attributes).</p>
+          <table>
+            <tr>
+              <th>Term</th>
+              <th>Description</th>
+            </tr>
+            <tr>
+              <td>Relation</td>
+              <td>Table with rows and columns</td>
+            </tr>
+            <tr>
+              <td>Tuple</td>
+              <td>Row in a table</td>
+            </tr>
+            <tr>
+              <td>Attribute</td>
+              <td>Column in a table</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+  
+      <div class="chapter" id="chapter4">
+        <h2>Chapter 4: Normalization</h2>
+        <div class="content">
+          <p>Normalization is process of organizing data to reduce redundancy and improve integrity.</p>
+          <table>
+            <tr>
+              <th>Normal Form</th>
+              <th>Description</th>
+            </tr>
+            <tr>
+              <td>1NF</td>
+              <td>Atomic values, no repeating groups</td>
+            </tr>
+            <tr>
+              <td>2NF</td>
+              <td>1NF + every non-key attribute fully dependent on primary key</td>
+            </tr>
+            <tr>
+              <td>3NF</td>
+              <td>2NF + no transitive dependency</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+  
+      <div class="chapter" id="chapter5">
+        <h2>Chapter 5: SQL</h2>
+        <div class="content">
+          <p>SQL (Structured Query Language) is used to manage relational databases.</p>
+          <table>
+            <tr>
+              <th>Command</th>
+              <th>Purpose</th>
+            </tr>
+            <tr>
+              <td>SELECT</td>
+              <td>Retrieve data from table</td>
+            </tr>
+            <tr>
+              <td>INSERT</td>
+              <td>Add new records</td>
+            </tr>
+            <tr>
+              <td>UPDATE</td>
+              <td>Modify existing records</td>
+            </tr>
+            <tr>
+              <td>DELETE</td>
+              <td>Remove records</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+  
+    </div>
+  
+    <script>
+      const darkBtn = document.getElementById('darkToggle');
+      darkBtn.addEventListener('click', () => {
+        document.body.classList.toggle('dark');
+        darkBtn.textContent = document.body.classList.contains('dark') ? 'Light Mode' : 'Dark Mode';
+      });
+  
+      
+      const chapters = document.querySelectorAll('.chapter');
+      chapters.forEach(chap => {
+        chap.addEventListener('click', () => {
+          const content = chap.querySelector('.content');
+          content.classList.toggle('open');
+        });
+      });
+
+      document.querySelectorAll('.toc a').forEach(link => {
+        link.addEventListener('click', e => {
+          e.preventDefault();
+          const target = document.querySelector(link.getAttribute('href'));
+          target.scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+    </script>
+  
+  </body>
+  </html>
