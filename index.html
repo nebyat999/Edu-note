@@ -1,0 +1,349 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Educational Notes</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial; }
+    body { background: #f5f7fa; }
+nav {
+  width: 100%;
+  background: #1a73e8;
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+nav ul { list-style: none; display: flex; gap: 20px; }
+nav ul li a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.hero {
+  padding: 60px 20px;
+  text-align: center;
+  background: white;
+}
+.hero h1 { font-size: 40px; color: #1a73e8; }
+
+
+section {
+  padding: 40px 20px;
+  max-width: 900px;
+  margin: auto;
+}
+section h2 {
+  color: #1a73e8;
+  margin-bottom: 15px;
+}
+
+.note {
+  background: white;
+  padding: 15px;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  margin-bottom: 15px;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  transition: transform 0.2s;
+  overflow: hidden;
+}
+.note:hover { transform: scale(1.02); }
+
+.note img {
+  width: 100px;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.content {
+  flex: 1;
+  max-height: 0;
+  overflow: hidden;
+  color: #444;
+  line-height: 1.6;
+  transition: max-height 0.5s ease;
+}
+.content.open { max-height: 500px; }
+
+#topBtn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 10px 15px;
+  border: none;
+  background: #1a73e8;
+  color: white;
+  font-size: 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: none;
+}
+
+
+
+body.dark { background: #121212; color: #e0e0e0; }
+body.dark nav { background: #222; }
+body.dark .hero { background: #1e1e1e; }
+body.dark .note { background: #1f1f1f; box-shadow: 0 4px 10px rgba(255,255,255,0.05); }
+body.dark section h2 { color: #90caf9; }
+body.dark #topBtn { background: #90caf9; color: #000; }
+
+
+.fade {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.6s ease-in-out;
+}
+.fade.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+  .styled-form {
+  max-width: 400px;
+  margin: 50px auto;
+  padding: 30px;
+  background-color: #f9f9f9;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  font-family: Arial, sans-serif;
+}
+
+.styled-form h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.styled-form label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+  color: #555;
+}
+
+.styled-form input,
+.styled-form textarea {
+  width: 100%;
+  padding: 10px 15px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.styled-form input:focus,
+.styled-form textarea:focus {
+  border-color: #007BFF;
+  box-shadow: 0 0 5px rgba(0,123,255,0.5);
+  outline: none;
+}
+
+.styled-form button {
+  width: 100%;
+  padding: 12px;
+  background-color: #007BFF;
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.styled-form button:hover {
+  background-color: #0056b3;
+}
+
+p {
+   
+   text-align: center;
+    padding: 15px;
+    margin-top: 15px;
+    color: #aaa;
+    font-size: 14px;
+    width: 100%;
+}
+
+@media (max-width: 600px) {
+  body{
+    font-size: 10px;
+  }
+  .note {display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .note img { width: 80%; margin-bottom: 10px; }
+  #darkToggle{
+    font-size: 7px;
+  }
+  nav {
+    font-size: 7px;
+    width: 100%;
+    padding: 3px;
+    background: #1a73e8;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  nav ul { list-style: none; display: flex; gap: 20px; }
+  nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+   }
+  
+
+   nav ul { list-style: none; display: flex; gap: 20px; }
+   nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+}
+
+  </style>
+</head>
+<body>  
+  <nav>
+    <button id="darkToggle" style="padding:8px 14px; background:white; color:#1a73e8; border:none; border-radius:6px; cursor:pointer; font-weight:bold;">Dark Mode</button>
+    <div class="logo">Nebu's Notes</div>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#networking">Networking</a></li>
+      <li><a href="#dbms">DBMS</a></li>
+      <li><a href="#security">Security</a></li>
+      <li><a href="#webdev">Web Dev</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>  
+   <div class="hero" id="home">
+    <h1>My Educational Notes</h1>
+    <h2>Simplified notes for easy studying</h2><br>
+    <p>please <span style="color:#1a73e8"><b>click the book covers</b></span> then the link it comes after that to get the notes</p>
+  </div>  
+    <section id="networking">
+      <h2>Networking</h2>
+   <div class="note">
+  <img src="image/network.webp" alt="TCP/IP Book Cover" >
+  <div class="content">
+   <h1 style="font-size:24px"> <a href="network.html" style="color:#1a73e8;" >Networking Notes</a></h1>
+  </div>
+</div>
+
+  </section>  
+   <section id="dbms">
+    <h2>DBMS </h2><div class="note">
+  <img src="image/dbms.webp" alt="Database Book Cover">
+  <div class="content">
+    <h1 style="font-size: 24px;"><a href="dbms.html" style="color:#1a73e8;">DBMS Notes</a></h1>
+  </div>
+</div>
+
+</section>
+</div>
+</section> 
+ <section id="security">
+    <h2>Security </h2><div class="note">
+  <img src="image/security.webp" alt="Encryption Book Cover">
+  <div class="content">
+    <h1 style="font-size:24px;"><a href="security.html" style="color:#1a73e8;">Security Notes</a></h1>
+  </div>
+</div>
+</div>
+
+  </section>  
+   <section id="webdev">
+    <h2>Web Development </h2><div class="note">
+  <img src="image/wdb.webp" alt="HTML Book Cover">
+  <div class="content">
+    <h1 style="font-size:24px;"><a  href="wdp.html" style="color:#1a73e8;">Web Development Note</a></h1>
+  </div>
+</div>
+  </section>  
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <div class="note">
+      <div>
+        <h3>feel free to contact me through email or the form below</h3><br>
+        <p><a href="nebyatabrha321@gmail.com">nebyatabrha321@gmail.com</a></p><br>
+        <p>Phone Number : 094218....</p>
+        <form action="lastpart.html" method="get" class="styled-form">
+              <label>FirstName:</label>
+              <input type="text" name="firstname" placeholder="write your name" required><br><br>
+              <label>LastName:</label>
+              <input type="text" name="firstname" ><br><br>
+              <label>Email:</label>
+              <input type="email" name="email" required><br><br>
+              <textarea cols="10" rows="15" placeholder="write message here"></textarea><br><br>
+              <input type="submit" value="submit"><br><br>
+              <input type="reset" value="reset">
+        </form>
+      </div>
+    </div>
+    </section>
+  <button id="topBtn">Top</button>
+
+  <script>
+    const sections = document.querySelectorAll('section');
+    sections.forEach(sec => { sec.style.display = 'none'; sec.classList.add('fade'); });(sec => sec.style.display = 'none');
+
+    document.getElementById('home').style.display = 'block';
+
+    document.querySelectorAll('nav ul li a').forEach(link => {
+      link.addEventListener('click', function(event) {
+        event.preventDefault();
+
+        const target = this.getAttribute('href').replace('#', '');
+
+        sections.forEach(sec => sec.style.display = 'none');
+
+        const sectionToShow = document.getElementById(target);
+        if (sectionToShow) {
+          sectionToShow.style.display = 'block';
+          setTimeout(() => sectionToShow.classList.add('show'), 50);
+        }
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    document.querySelectorAll('.note').forEach(note => {
+      note.addEventListener('click', () => {
+        const content = note.querySelector('.content');
+        content.classList.toggle('open');
+      });
+    });
+
+    
+    const toggle = document.getElementById('darkToggle');
+    toggle.onclick = () => {
+      document.body.classList.toggle('dark');
+      toggle.textContent = document.body.classList.contains('dark') ? 'Light Mode' : 'Dark Mode';
+    };
+
+    const topBtn = document.getElementById("topBtn");
+    window.onscroll = () => {
+      topBtn.style.display = window.scrollY > 300 ? 'block' : 'none';
+    };
+    topBtn.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+  </script>
+  <footer>
+  <p><strong>Name:</strong> Nebyat Abrha | 
+     <strong>ID:</strong> UGR/188564/16 | 
+     <strong>Department:</strong> Software Engineering
+  </p>
+</footer>
+</body>
+</html>

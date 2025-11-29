@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web Development Notes</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f7fa;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav {
+      background: #1a73e8;
+      padding: 15px 20px;
+      color: white;
+      position: sticky;
+      top: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    nav h1 {
+      margin: 0;
+      font-size: 24px;
+    }
+    #darkToggle {
+      padding: 8px 14px;
+      background: white;
+      color: #1a73e8;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    h2 {
+      color: #1a73e8;
+      margin-bottom: 10px;
+    }
+
+    
+    .toc {
+      background: #e3f2fd;
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+    .toc ul {
+      list-style: none;
+      padding-left: 0;
+    }
+    .toc ul li a {
+      text-decoration: none;
+      color: #1a73e8;
+    }
+    .toc ul li a:hover {
+      text-decoration: underline;
+    }
+
+    
+    .chapter {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      margin-bottom: 15px;
+      padding: 15px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .chapter:hover { transform: scale(1.02); }
+
+    .content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s ease;
+      margin-top: 10px;
+      line-height: 1.6;
+    }
+    .content.open { max-height: 1000px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+    table, th, td {
+      border: 1px solid #ccc;
+    }
+    th, td {
+      padding: 8px;
+      text-align: left;
+    }
+    th {
+      background: #1a73e8;
+      color: white;
+    }
+ 
+    
+    body.dark { background: #121212; color: #e0e0e0; }
+    body.dark nav { background: #222; }
+    body.dark .toc { background: #1a1a1a; }
+    body.dark .chapter { background: #1f1f1f; box-shadow: 0 2px 6px rgba(255,255,255,0.05); }
+    body.dark table, body.dark th, body.dark td { border: 1px solid #555; }
+    body.dark th { background: #90caf9; color: #000; }
+  </style>
+</head>
+<body>
+    <h1 style="text-align:center;font-size: 20px;"><a href="index.html" style="color: #1a73e8;">HOME</a></h1>
+  <nav>
+    <h1>Web Development Notes</h1>
+    <button id="darkToggle">Dark Mode</button>
+  </nav>
+
+  <div class="container">
+    
+    <div class="toc">
+      <h2>Table of Contents</h2>
+      <ul>
+        <li><a href="#chapter1">Chapter 1: HTML</a></li>
+        <li><a href="#chapter2">Chapter 2: CSS</a></li>
+        <li><a href="#chapter3">Chapter 3: JavaScript</a></li>
+        <li><a href="#chapter4">Chapter 4: DOM Manipulation</a></li>
+        <li><a href="#chapter5">Chapter 5: Responsive Design</a></li>
+      </ul>
+    </div>
+
+    
+    <div class="chapter" id="chapter1">
+      <h2>Chapter 1: HTML</h2>
+      <div class="content">
+        <p>HTML (HyperText Markup Language) structures the content of webpages.</p>
+        <table>
+          <tr>
+            <th>Element</th>
+            <th>Description</th>
+          </tr>
+          <tr>
+            <td>&lt;h1&gt; to &lt;h6&gt;</td>
+            <td>Heading tags for titles and subtitles</td>
+          </tr>
+          <tr>
+            <td>&lt;p&gt;</td>
+            <td>Paragraph of text</td>
+          </tr>
+          <tr>
+            <td>&lt;a&gt;</td>
+            <td>Anchor tag for hyperlinks</td>
+          </tr>
+          <tr>
+            <td>&lt;img&gt;</td>
+            <td>Insert images</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+    <div class="chapter" id="chapter2">
+        <h2>Chapter 2: CSS</h2>
+        <div class="content">
+          <p>CSS (Cascading Style Sheets) styles and designs the HTML content.</p>
+          <table>
+            <tr>
+              <th>Property</th>
+              <th>Description</th>
+            </tr>
+            <tr>
+              <td>color</td>
+              <td>Text color</td>
+            </tr>
+            <tr>
+              <td>background-color</td>
+              <td>Background color of element</td>
+            </tr>
+            <tr>
+              <td>margin/padding</td>
+              <td>Spacing outside/inside element</td>
+            </tr>
+            <tr>
+              <td>border-radius</td>
+              <td>Rounded corners</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+  
+      <div class="chapter" id="chapter3">
+        <h2>Chapter 3: JavaScript</h2>
+        <div class="content">
+          <p>JavaScript adds interactivity to web pages.</p>
+          <table>
+            <tr>
+              <th>Concept</th>
+              <th>Description</th>
+            </tr>
+            <tr>
+              <td>Variables</td>
+              <td>Store data using let, const, var</td>
+            </tr>
+            <tr>
+              <td>Functions</td>
+              <td>Reusable code blocks</td>
+            </tr>
+            <tr>
+              <td>Events</td>
+              <td>Respond to user actions like click, hover</td>
+            </tr>
+            <tr>
+              <td>DOM</td>
+              <td>Document Object Model, allows manipulation of HTML elements</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+  
+      <div class="chapter" id="chapter4">
+        <h2>Chapter 4: DOM Manipulation</h2>
+        <div class="content">
+          <p>DOM manipulation allows changing content, style, or structure of HTML elements dynamically.</p>
+          <table>
+            <tr>
+              <th>Method</th>
+              <th>Description</th>
+            </tr>
+            <tr>
+              <td>getElementById()</td>
+              <td>Select element by its ID</td>
+            </tr>
+            <tr>
+              <td>querySelector()</td>
+              <td>Select first element matching CSS selector</td>
+            </tr>
+            <tr>
+              <td>createElement()</td>
+              <td>Create new HTML element</td>
+            </tr>
+            <tr>
+              <td>appendChild()</td>
+              <td>Add child element to parent</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+  
+      <div class="chapter" id="chapter5">
+        <h2>Chapter 5: Responsive Design</h2>
+        <div class="content">
+          <p>Responsive design ensures webpages look good on all screen sizes.</p>
+          <table>
+            <tr>
+              <th>Technique</th>
+              <th>Description</th>
+            </tr>
+            <tr>
+              <td>Media Queries</td>
+              <td>Apply CSS rules depending on screen width</td>
+            </tr>
+            <tr>
+              <td>Flexbox</td>
+              <td>Flexible layout structure for elements</td>
+            </tr>
+            <tr>
+              <td>Grid</td>
+              <td>Advanced layout using rows and columns</td>
+            </tr>
+            <tr>
+              <td>Viewport Meta Tag</td>
+              <td>Control layout on mobile devices</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+  
+    </div>
+  
+    <script>
+      
+      const darkBtn = document.getElementById('darkToggle');
+      darkBtn.addEventListener('click', () => {
+        document.body.classList.toggle('dark');
+        darkBtn.textContent = document.body.classList.contains('dark') ? 'Light Mode' : 'Dark Mode';
+      });
+  
+      
+      const chapters = document.querySelectorAll('.chapter');
+      chapters.forEach(chap => {
+        chap.addEventListener('click', () => {
+          const content = chap.querySelector('.content');
+          content.classList.toggle('open');
+        });
+      });
+      
+    document.querySelectorAll('.toc a').forEach(link => {
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        const target = document.querySelector(link.getAttribute('href'));
+        target.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+  </script>
+</body>
+</html>
